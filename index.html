@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe: Redes Neuronales MLP y LSTM</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <p>Nombre:Diego Sosa</p>
+        <p>CI:30887624</p>
+        <div class="container">
+            <h1>Materia:Inteligencia artificial</h1>
+            <h1>Fundamentos de Redes Neuronales MLP y LSTM</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-wrapper">
+            <aside class="sidebar">
+                <h2>Índice</h2>
+                <ul class="toc">
+                    <li><a href="#introduccion" class="active">Introducción</a></li>
+                    <li><a href="#mlp">Redes Neuronales MLP</a>
+                        <ul>
+                            <li><a href="#mlp-arquitectura">Arquitectura y Componentes</a></li>
+                            <li><a href="#mlp-activacion">Funciones de Activación</a></li>
+                            <li><a href="#mlp-entrenamiento">Proceso de Entrenamiento</a></li>
+                            <li><a href="#mlp-hiperparametros">Hiperparámetros</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#lstm">Redes LSTM</a>
+                        <ul>
+                            <li><a href="#lstm-problema">Problema de las RNN</a></li>
+                            <li><a href="#lstm-componentes">Componentes Fundamentales</a></li>
+                            <li><a href="#lstm-puertas">Puertas de LSTM</a></li>
+                            <li><a href="#lstm-variantes">Variantes y Mejoras</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#comparacion">Comparación</a></li>
+                    <li><a href="#aplicaciones">Aplicaciones</a></li>
+                    <li><a href="#conclusion">Conclusión</a></li>
+                </ul>
+            </aside>
+            
+            <main class="main-content">
+                <section id="introduccion">
+                    <h2>Introducción a las Redes Neuronales</h2>
+                    <p>Las redes neuronales artificiales son sistemas computacionales inspirados en el cerebro humano, diseñados para reconocer patrones y resolver problemas complejos. En este informe, exploraremos dos arquitecturas fundamentales: las redes MLP (Multi-Layer Perceptron) y LSTM (Long Short-Term Memory).</p>
+                    
+                    <div class="card">
+                        <p><strong>MLP</strong> es una arquitectura básica de red neuronal feedforward ideal para problemas donde las entradas son independientes entre sí.</p>
+                        <p><strong>LSTM</strong> es un tipo especial de red neuronal recurrente (RNN) diseñada para trabajar con datos secuenciales y capturar dependencias a largo plazo.</p>
+                    </div>
+                </section>
+                
+                <section id="mlp">
+                    <h2>Redes Neuronales MLP (Multi-Layer Perceptron)</h2>
+                    
+                    <div class="mlp-section">
+                        <section id="mlp-arquitectura">
+                            <h3>Arquitectura y Componentes</h3>
+                            <p>Las redes MLP constan de múltiples capas de neuronas interconectadas:</p>
+                            <ul>
+                                <li><strong>Capa de entrada:</strong> Recibe los datos brutos (features)</li>
+                                <li><strong>Capas ocultas:</strong> Realizan transformaciones no lineales (≥1 capas)</li>
+                                <li><strong>Capa de salida:</strong> Produce la predicción final</li>
+                            </ul>
+                            
+                            <div class="architecture-diagram">
+                                <!-- Diagrama conceptual de MLP -->
+                                <div style="font-family: monospace; line-height: 1.8;">
+                                    <div style="text-align: center; margin-bottom: 10px;">Arquitectura MLP</div>
+                                    <div style="display: flex; justify-content: center; gap: 30px;">
+                                        <div style="text-align: center;">
+                                            <div style="background: #3498db; color: white; padding: 10px; border-radius: 5px;">Capa Entrada</div>
+                                            <div>↓</div>
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <div style="background: #2980b9; color: white; padding: 10px; border-radius: 5px;">Capa Oculta 1</div>
+                                            <div>↓</div>
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <div style="background: #21618c; color: white; padding: 10px; border-radius: 5px;">Capa Oculta 2</div>
+                                            <div>↓</div>
+                                        </div>
+                                        <div style="text-align: center;">
+                                            <div style="background: #1b4f72; color: white; padding: 10px; border-radius: 5px;">Capa Salida</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <p>Cada neurona realiza la operación: <span class="highlight">output = activación(Σ(w_i * x_i) + bias)</span></p>
+                        </section>
+                        
+                        <section id="mlp-activacion">
+                            <h3>Funciones de Activación</h3>
+                            <p>Las funciones de activación introducen no linealidad en la red, permitiendo modelar relaciones complejas:</p>
+                            
+                            <div class="key-points">
+                                <div class="key-point">
+                                    <h4>Sigmoide</h4>
+                                    <p>f(x) = 1/(1+e^(-x))</p>
+                                    <p><strong>Rango:</strong> (0, 1)</p>
+                                    <p><strong>Problema:</strong> Saturación (gradientes vanishing)</p>
+                                </div>
+                                
+                                <div class="key-point">
+                                    <h4>ReLU</h4>
+                                    <p>f(x) = max(0, x)</p>
+                                    <p><strong>Ventajas:</strong> No satura en región positiva</p>
+                                    <p><strong>Problema:</strong> "Neuronas muertas" para x < 0</p>
+                                </div>
+                                
+                                <div class="key-point">
+                                    <h4>Tanh</h4>
+                                    <p>f(x) = (e^x - e^(-x))/(e^x + e^(-x))</p>
+                                    <p><strong>Rango:</strong> (-1, 1)</p>
+                                    <p><strong>Ventaja:</strong> Media cero, mejor que sigmoide</p>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section id="mlp-entrenamiento">
+                            <h3>Proceso de Entrenamiento</h3>
+                            <p>El entrenamiento de una MLP implica dos fases principales:</p>
+                            <ol>
+                                <li><strong>Forward Propagation:</strong> Cálculo de salidas a partir de entradas</li>
+                                <li><strong>Backpropagation:</strong> Ajuste de pesos mediante descenso de gradiente</li>
+                            </ol>
+                            
+                            <div class="code-block">
+// Pseudocódigo de Forward Propagation
+function forward_propagation(X, parameters) {
+    A = X
+    L = número de capas
+    
+    for l in range(1, L):
+        Z = W[l] * A + b[l]
+        A = activación(Z)
+    
+    return salida
+}
+                            </div>
+                            
+                            <p>La <strong>backpropagation</strong> calcula cómo cambiar los pesos para minimizar el error, utilizando la regla de la cadena para calcular gradientes eficientemente.</p>
+                        </section>
+                        
+                        <section id="mlp-hiperparametros">
+                            <h3>Hiperparámetros y Optimización</h3>
+                            <p>Configuración clave para el éxito de una MLP:</p>
+                            <ul>
+                                <li><strong>Tasa de aprendizaje:</strong> Controla el tamaño de los pasos en el descenso de gradiente</li>
+                                <li><strong>Función de pérdida:</strong> MSE para regresión, entropía cruzada para clasificación</li>
+                                <li><strong>Optimizadores:</strong> SGD, Adam, RMSprop</li>
+                                <li><strong>Regularización:</strong> Dropout, L1/L2, Early Stopping</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+                
+                <section id="lstm">
+                    <h2>Redes LSTM (Long Short-Term Memory)</h2>
+                    
+                    <div class="lstm-section">
+                        <section id="lstm-problema">
+                            <h3>Problema de las RNN Tradicionales</h3>
+                            <p>Las RNN estándar sufren de dos problemas fundamentales:</p>
+                            <ul>
+                                <li><strong>Gradient Vanishing:</strong> Los gradientes se vuelven extremadamente pequeños</li>
+                                <li><strong>Gradient Exploding:</strong> Los gradientes se vuelven extremadamente grandes</li>
+                                <li><strong>Pérdida de información contextual</strong> a largo plazo en secuencias extensas</li>
+                            </ul>
+                            <p>Las LSTM fueron diseñadas específicamente para resolver estos problemas.</p>
+                        </section>
+                        
+                        <section id="lstm-componentes">
+                            <h3>Componentes Fundamentales</h3>
+                            <p>La celda LSTM mantiene un estado interno (C_t) que actúa como "memoria" de la red:</p>
+                            
+                            <div class="architecture-diagram">
+                                <!-- Diagrama conceptual de LSTM -->
+                                <div style="font-family: monospace; line-height: 1.5; font-size: 0.9rem;">
+                                    <div style="text-align: center; margin-bottom: 10px;">Arquitectura LSTM</div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                        <div style="border: 1px solid #ccc; padding: 10px; text-align: center;">
+                                            Estado anterior (h_{t-1}, C_{t-1})
+                                        </div>
+                                        <div style="border: 1px solid #ccc; padding: 10px; text-align: center;">
+                                            Entrada actual (x_t)
+                                        </div>
+                                        <div style="grid-column: 1 / -1; text-align: center;">↓</div>
+                                        <div style="grid-column: 1 / -1; border: 1px solid #e74c3c; padding: 15px; text-align: center; background: #fadbd8;">
+                                            <div>CELDA LSTM</div>
+                                            <div style="display: flex; justify-content: space-around; margin-top: 10px; font-size: 0.8rem;">
+                                                <div>Puerta Olvido</div>
+                                                <div>Puerta Entrada</div>
+                                                <div>Puerta Salida</div>
+                                            </div>
+                                        </div>
+                                        <div style="grid-column: 1 / -1; text-align: center;">↓</div>
+                                        <div style="border: 1px solid #ccc; padding: 10px; text-align: center;">
+                                            Estado actual (h_t, C_t)
+                                        </div>
+                                        <div style="border: 1px solid #ccc; padding: 10px; text-align: center;">
+                                            Salida (h_t)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section id="lstm-puertas">
+                            <h3>Puertas de LSTM</h3>
+                            <p>Las LSTM utilizan tres tipos de puertas para controlar el flujo de información:</p>
+                            
+                            <div class="key-points">
+                                <div class="key-point">
+                                    <h4>Puerta de Olvido (Forget Gate)</h4>
+                                    <p>f_t = σ(W_f · [h_{t-1}, x_t] + b_f)</p>
+                                    <p>Decide qué información descartar del estado anterior</p>
+                                </div>
+                                
+                                <div class="key-point">
+                                    <h4>Puerta de Entrada (Input Gate)</h4>
+                                    <p>i_t = σ(W_i · [h_{t-1}, x_t] + b_i)</p>
+                                    <p>C̃_t = tanh(W_C · [h_{t-1}, x_t] + b_C)</p>
+                                    <p>Decide qué nueva información almacenar</p>
+                                </div>
+                                
+                                <div class="key-point">
+                                    <h4>Puerta de Salida (Output Gate)</h4>
+                                    <p>o_t = σ(W_o · [h_{t-1}, x_t] + b_o)</p>
+                                    <p>h_t = o_t * tanh(C_t)</p>
+                                    <p>Decide qué partes del estado outputar</p>
+                                </div>
+                            </div>
+                            
+                            <div class="code-block">
+// Actualización del estado de celda
+C_t = f_t * C_{t-1} + i_t * C̃_t
+                            </div>
+                        </section>
+                        
+                        <section id="lstm-variantes">
+                            <h3>Variantes y Mejoras</h3>
+                            <p>Existen varias extensiones de la arquitectura LSTM básica:</p>
+                            <ul>
+                                <li><strong>LSTM Bidireccional (BiLSTM):</strong> Procesa secuencias en ambas direcciones</li>
+                                <li><strong>LSTM con Attention:</strong> Enfoca en partes específicas de la secuencia</li>
+                                <li><strong>LSTM Multinivel:</strong> Múltiples capas LSTM apiladas</li>
+                                <li><strong>GRU (Gated Recurrent Unit):</strong> Versión simplificada con menos parámetros</li>
+                            </ul>
+                        </section>
+                    </div>
+                </section>
+                
+                <section id="comparacion">
+                    <h2>Comparación entre MLP y LSTM</h2>
+                    
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>MLP</th>
+                                <th>LSTM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipo de Datos</strong></td>
+                                <td>Estáticos, independientes</td>
+                                <td>Secuenciales, dependientes del tiempo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memoria Interna</strong></td>
+                                <td>No tiene</td>
+                                <td>Estado de celda con memoria a largo plazo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Conexiones</strong></td>
+                                <td>Feedforward (unidireccional)</td>
+                                <td>Recurrentes (conexiones temporales)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dependencias Temporales</strong></td>
+                                <td>No captura</td>
+                                <td>Captura dependencias a largo y corto plazo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complejidad Computacional</strong></td>
+                                <td>Menor</td>
+                                <td>Mayor (más parámetros)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Aplicaciones Típicas</strong></td>
+                                <td>Clasificación de imágenes, regresión</td>
+                                <td>Procesamiento de lenguaje, series temporales</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+                <section id="aplicaciones">
+                    <h2>Aplicaciones Prácticas</h2>
+                    
+                    <div class="key-points">
+                        <div class="key-point">
+                            <h4>MLP - Aplicaciones</h4>
+                            <ul>
+                                <li>Clasificación de imágenes (MNIST)</li>
+                                <li>Detección de fraudes</li>
+                                <li>Sistemas de recomendación</li>
+                                <li>Diagnóstico médico</li>
+                                <li>Análisis de crédito</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="key-point">
+                            <h4>LSTM - Aplicaciones</h4>
+                            <ul>
+                                <li>Traducción automática</li>
+                                <li>Generación de texto</li>
+                                <li>Reconocimiento de voz</li>
+                                <li>Predicción de series temporales</li>
+                                <li>Análisis de sentimientos</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <p><strong>Consejo práctico:</strong> Use MLP cuando los datos no tienen dependencias temporales y LSTM cuando trabaje con secuencias o datos que varían en el tiempo.</p>
+                    </div>
+                </section>
+                
+                <section id="conclusion">
+                    <h2>Conclusión</h2>
+                    <p>Las redes MLP y LSTM representan dos enfoques fundamentales en el aprendizaje profundo, cada una con sus fortalezas y aplicaciones específicas.</p>
+                    
+                    <p><strong>MLP</strong> es ideal para problemas donde las entradas son independientes y no existe una dependencia temporal, ofreciendo una solución eficiente y relativamente simple para una amplia gama de tareas de clasificación y regresión.</p>
+                    
+                    <p><strong>LSTM</strong>, por otro lado, extiende las capacidades de las redes neuronales al dominio temporal, permitiendo modelar dependencias complejas en secuencias de datos. Su arquitectura con puertas soluciona efectivamente el problema del gradiente vanishing en RNNs tradicionales.</p>
+                    
+                    <p>La elección entre estas arquitecturas depende fundamentalmente de la naturaleza de los datos y el problema a resolver. En muchos sistemas modernos, ambas se utilizan de forma complementaria dentro de arquitecturas más complejas.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Script para resaltar la sección activa en el índice
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.toc a');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
